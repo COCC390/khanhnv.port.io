@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { loadPortfolioContent } from './data/publicContent.js'
 import CVSection from './sections/CVSection.jsx'
 import HeroSection from './sections/HeroSection.jsx'
@@ -14,19 +14,49 @@ function getCurrentPage(showcases) {
 
 function Portfolio({ profile, showcases, cv }) {
   const [page, setPage] = useState(() => getCurrentPage(showcases))
+  const [phase, setPhase] = useState('loading')
+  const [readyPage, setReadyPage] = useState(null)
   const mainRef = useRef(null)
   const previousPage = useRef(page)
   const showcase = showcases.find(({ id }) => id === page)
   const title = showcase?.title ?? (page === 'cv' ? 'CV' : 'Portfolio')
+  const isStarting = phase === 'loading'
+  const markPageReady = useCallback(() => setReadyPage(page), [page])
+  const onReady = isStarting ? markPageReady : undefined
 
   useEffect(() => {
     function handleHashChange() {
-      setPage(getCurrentPage(showcases))
+      const nextPage = getCurrentPage(showcases)
+      setPage(nextPage)
+
+      if (nextPage !== 'home') {
+        setPhase((current) => current === 'opening' ? 'ready' : current)
+      }
     }
 
     window.addEventListener('hashchange', handleHashChange)
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [showcases])
+
+  useEffect(() => {
+    if (!isStarting || readyPage !== page) return
+
+    let isCurrent = true
+    let frame
+    document.fonts.load('10px "Press Start 2P"').catch(() => {}).then(() => {
+      if (!isCurrent) return
+
+      frame = requestAnimationFrame(() => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        setPhase(page === 'home' && !reducedMotion ? 'opening' : 'ready')
+      })
+    })
+
+    return () => {
+      isCurrent = false
+      cancelAnimationFrame(frame)
+    }
+  }, [isStarting, page, readyPage])
 
   useEffect(() => {
     document.title = `${profile.name} | ${title}`
@@ -39,17 +69,34 @@ function Portfolio({ profile, showcases, cv }) {
   }, [page, title])
 
   if (page === 'home') {
-    return <HeroSection mainRef={mainRef} profile={profile} firstShowcase={showcases[0]} />
+    return (
+      <HeroSection
+        mainRef={mainRef}
+        profile={profile}
+        firstShowcase={showcases[0]}
+        isStarting={isStarting}
+        isOpening={phase === 'opening'}
+        onReady={onReady}
+        onOpeningEnd={() => setPhase('ready')}
+      />
+    )
   }
 
   return (
-    <main className="content-page" ref={mainRef} tabIndex={-1} aria-labelledby="page-title">
+    <main
+      className="content-page"
+      ref={mainRef}
+      tabIndex={-1}
+      aria-labelledby="page-title"
+      inert={isStarting}
+      data-startup-ready={isStarting ? undefined : ''}
+    >
       <a className="home-link" href="#home">← Home</a>
       <h1 id="page-title">{title}</h1>
       {showcase ? (
-        <ShowcaseSection showcase={showcase} showcases={showcases} />
+        <ShowcaseSection showcase={showcase} showcases={showcases} onReady={onReady} />
       ) : (
-        <CVSection name={profile.name} file={cv?.file} />
+        <CVSection name={profile.name} file={cv?.file} onReady={onReady} />
       )}
     </main>
   )
@@ -75,9 +122,13 @@ export default function App() {
     return <Portfolio profile={content.profile} showcases={content.showcases} cv={content.cv} />
   }
 
-  return (
-    <main className="content-page">
-      <p role="status">{hasError ? 'Portfolio content is unavailable.' : 'Loading portfolio…'}</p>
-    </main>
-  )
+  if (hasError) {
+    return (
+      <main className="content-page" data-startup-ready="">
+        <p role="status">Portfolio content is unavailable.</p>
+      </main>
+    )
+  }
+
+  return null
 }

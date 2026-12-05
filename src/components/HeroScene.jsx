@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import duskSceneBase from '../assets/dusk-scene-base.png'
 import khanhCharacter from '../assets/khanh-character.png'
 import { mountGrassMotion } from './grassMotion.js'
+import { observeImageReadiness } from '../data/startupAssets.js'
 import './HeroScene.css'
 
 const smokeDelays = [0, -1.2, -2.4, -3.6]
@@ -67,6 +68,21 @@ function SceneDetails() {
           transform="rotate(-16 211 512)"
           fill="url(#headlight-spill)"
         />
+        <radialGradient id="taillamp-halo">
+          <stop stopColor="#ff694e" stopOpacity="0.58" />
+          <stop offset="48%" stopColor="#ff432b" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#ff3425" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="taillamp-lens">
+          <stop stopColor="#c42c24" />
+          <stop offset="100%" stopColor="#ff7e5d" />
+        </linearGradient>
+        <radialGradient id="taillight-spill" fx="18%" fy="62%">
+          <stop stopColor="#ff613a" stopOpacity="0.43" />
+          <stop offset="37%" stopColor="#f64a2e" stopOpacity="0.27" />
+          <stop offset="74%" stopColor="#e23827" stopOpacity="0.09" />
+          <stop offset="100%" stopColor="#e23827" stopOpacity="0" />
+        </radialGradient>
         <linearGradient
           id="smoke-taper"
           x1="0"
@@ -92,6 +108,22 @@ function SceneDetails() {
         {headlamps.map(({ x, y, rx, ry }) => (
           <ellipse key={x} cx={x} cy={y} rx={rx} ry={ry} fill="url(#headlamp-halo)" />
         ))}
+      </g>
+      <g className="scene-taillights">
+        <ellipse
+          cx="737"
+          cy="451"
+          rx="66"
+          ry="21"
+          transform="rotate(-7 737 451)"
+          fill="url(#taillight-spill)"
+        />
+        <ellipse cx="670" cy="425" rx="7" ry="11" fill="url(#taillamp-halo)" />
+        <path
+          d="M668.5 419.4 670.4 418.8 670.6 424.6 668.8 425.2Z
+             M668.9 426.6 670.7 426 670.9 430.8 669.1 431.4Z"
+          fill="url(#taillamp-lens)"
+        />
       </g>
       <g fill="url(#shoe-shadow)">
         <ellipse cx="468" cy="518" rx="28" ry="8" />
@@ -133,7 +165,7 @@ function SceneDetails() {
   )
 }
 
-export default function HeroScene({ isPaused }) {
+export default function HeroScene({ isPaused, onReady }) {
   const backdropRef = useRef(null)
   const windCanvasRef = useRef(null)
   const windRef = useRef(null)
@@ -147,6 +179,14 @@ export default function HeroScene({ isPaused }) {
   useEffect(() => {
     windRef.current.setPaused(isPaused)
   }, [isPaused])
+
+  useEffect(() => {
+    if (!onReady) return
+
+    const character = new Image()
+    character.src = khanhCharacter
+    return observeImageReadiness([backdropRef.current, character], onReady)
+  }, [onReady])
 
   return (
     <div className="hero__scene" aria-hidden="true" data-paused={isPaused ? '' : undefined}>

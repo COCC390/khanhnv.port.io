@@ -71,7 +71,7 @@ function renderBlocks(blocks) {
   })
 }
 
-export default function CVSection({ name, file = 'cv.docx' }) {
+export default function CVSection({ name, file = 'cv.docx', onReady }) {
   const [result, setResult] = useState({ status: 'loading' })
   const wordURL = /\.docx$/i.test(file) ? getContentAssetURL(file) : null
 
@@ -90,6 +90,10 @@ export default function CVSection({ name, file = 'cv.docx' }) {
 
   const status = wordURL ? result.status : 'missing'
   const canDownload = status === 'ready' || status === 'download'
+
+  useEffect(() => {
+    if (status !== 'loading') onReady?.()
+  }, [onReady, status])
 
   return (
     <div className="cv">

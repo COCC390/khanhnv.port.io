@@ -6,8 +6,29 @@
     <meta name="description" content="Khánh Nguyễn, Unity and Android developer." />
     <meta name="theme-color" content="#262231" />
     <title>Khánh Nguyễn | Portfolio</title>
+    <link rel="preload" href="/src/assets/press-start-2p.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/src/loading.css" />
   </head>
   <body>
+    <div class="startup-loader">
+      <img class="startup-loader__sky" src="/src/assets/loading-sky.png" alt="" fetchpriority="high" />
+      <div class="startup-loader__header">
+        <p class="startup-loader__brand">KHANH NGUYEN&nbsp; • &nbsp;GAME DEVELOPER</p>
+        <p class="startup-loader__badge" role="status">
+          <img src="/src/assets/loading-dot.svg" width="7" height="7" alt="" />
+          NOW LOADING
+        </p>
+      </div>
+      <div class="startup-loader__center">
+        <p class="startup-loader__title">DRIVING TO YOUR NEXT STOP</p>
+        <img class="startup-loader__wheel" src="/src/assets/loading-wheel.png" width="176" height="176" alt="" />
+        <p class="startup-loader__detail">Taking the scenic route...</p>
+        <div class="startup-loader__track" role="progressbar" aria-label="Loading portfolio">
+          <span></span>
+        </div>
+        <p class="startup-loader__footer">A LITTLE ADVENTURE IS ALMOST READY</p>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

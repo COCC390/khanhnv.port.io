@@ -30,7 +30,8 @@ const fragmentSource = `
     float carWidth = smoothstep(254.0, 283.0, x) * (1.0 - smoothstep(675.0, 707.0, x));
     float carHeight = smoothstep(339.0, 364.0, y) * (1.0 - smoothstep(504.0, 525.0, y));
     float depth = smoothstep(345.0, 590.0, y);
-    float sway = mix(0.3, 2.7, depth) * field * (1.0 - carWidth * carHeight);
+    float grass = field * (1.0 - carWidth * carHeight);
+    float sway = mix(0.3, 2.7, depth) * grass;
 
     // Two traveling waves vary the direction and strength without a loop reset.
     float wind = 0.72 * sin(seconds * 1.13 - x * 0.024 + y * 0.051)
@@ -40,7 +41,9 @@ const fragmentSource = `
     vec2 sampleUV = (scenePoint + offset) / vec2(960.0, 600.0);
     sampleUV.x = (sampleUV.x - 0.5) * cropWidth + 0.5;
 
-    gl_FragColor = texture2D(artwork, sampleUV);
+    vec4 color = texture2D(artwork, sampleUV);
+    // Transparent pixels must carry no color when the canvas is composited over the artwork.
+    gl_FragColor = vec4(color.rgb * grass, grass);
   }
 `
 
@@ -56,7 +59,12 @@ function compileShader(gl, type, source) {
 }
 
 function createRenderer(canvas, image) {
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false })
+  const gl = canvas.getContext('webgl', {
+    alpha: true,
+    premultipliedAlpha: true,
+    antialias: false,
+    depth: false,
+  })
   if (!gl) return null
 
   const vertex = compileShader(gl, gl.VERTEX_SHADER, vertexSource)
@@ -94,7 +102,19 @@ function createRenderer(canvas, image) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
+
+  function dispose() {
+    gl.deleteTexture(texture)
+    gl.deleteBuffer(quad)
+    gl.deleteProgram(program)
+  }
+
+  try {
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
+  } catch {
+    dispose()
+    return null
+  }
 
   const clock = gl.getUniformLocation(program, 'seconds')
   const artworkAspect = image.naturalWidth / image.naturalHeight
@@ -102,17 +122,18 @@ function createRenderer(canvas, image) {
   gl.uniform1i(gl.getUniformLocation(program, 'artwork'), 0)
   gl.viewport(0, 0, canvas.width, canvas.height)
 
-  return {
-    draw(seconds) {
-      gl.uniform1f(clock, seconds)
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
-    },
-    dispose() {
-      gl.deleteTexture(texture)
-      gl.deleteBuffer(quad)
-      gl.deleteProgram(program)
-    },
+  function draw(seconds) {
+    gl.uniform1f(clock, seconds)
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
   }
+
+  draw(0)
+  if (gl.getError() !== gl.NO_ERROR || gl.isContextLost()) {
+    dispose()
+    return null
+  }
+
+  return { draw, dispose }
 }
 
 export function mountGrassMotion(canvas, image) {
@@ -135,13 +156,17 @@ export function mountGrassMotion(canvas, image) {
     cancelAnimationFrame(frame)
     previousTime = null
 
-    if (reducedMotion.matches || contextLost || !image.naturalWidth) {
+    // Image dimensions can be known while the PNG is still downloading.
+    if (reducedMotion.matches || contextLost || !image.complete || !image.naturalWidth) {
       canvas.hidden = true
       return
     }
 
     if (renderer === undefined) renderer = createRenderer(canvas, image)
-    if (!renderer) return
+    if (!renderer) {
+      canvas.hidden = true
+      return
+    }
 
     renderer.draw(seconds)
     canvas.hidden = false

@@ -1,7 +1,20 @@
+import { useEffect, useRef } from 'react'
 import ExternalLinks from '../components/ExternalLinks.jsx'
 import { getContentAssetURL } from '../data/publicContent.js'
+import { observeImageReadiness } from '../data/startupAssets.js'
 
-export default function ShowcaseSection({ showcase, showcases }) {
+export default function ShowcaseSection({ showcase, showcases, onReady }) {
+  const projectsRef = useRef(null)
+
+  useEffect(() => {
+    if (!onReady) return
+
+    const images = [...(projectsRef.current?.querySelectorAll('img') ?? [])]
+      .filter((image) => image.getBoundingClientRect().top < window.innerHeight)
+
+    return observeImageReadiness(images, onReady)
+  }, [onReady, showcase.id])
+
   return (
     <>
       <nav className="showcase-nav" aria-label="Showcase pages">
@@ -12,7 +25,7 @@ export default function ShowcaseSection({ showcase, showcases }) {
         ))}
       </nav>
       {showcase.projects.length > 0 ? (
-        <ul className="project-list">
+        <ul className="project-list" ref={projectsRef}>
           {showcase.projects.map((project) => {
             const imageURL = getContentAssetURL(project.image)
 

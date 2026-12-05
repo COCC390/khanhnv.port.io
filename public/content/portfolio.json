@@ -12,8 +12,16 @@
     },
     "contact": {
       "title": "Contact",
-      "paragraphs": [],
-      "links": []
+      "paragraphs": 
+      [
+        "Thank you for visiting my portfolio!",
+        "You can reach me by phone in CV or email, or connect with me on LinkedIn using the links below."
+      ],
+      "links": 
+      [
+        { "label": "Email", "url": "mailto:nguyenvankhanh1581@gmail.com" },
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/khanh-nguyen373" }
+      ]
     }
   },
   "showcases": [

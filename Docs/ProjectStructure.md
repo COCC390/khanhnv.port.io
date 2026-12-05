@@ -15,12 +15,14 @@ khanhnv.port.io/
 │   ├── components/           # Navigation, speech bubble, dialogs, and content links
 │   ├── data/
 │   │   ├── publicContent.js  # Loads the config and resolves content file URLs
+│   │   ├── startupAssets.js  # Waits for the opening view's images to decode
 │   │   └── wordDocument.js   # Reads basic Word CV structure for the preview
 │   ├── sections/             # Hero, Showcase, and CV views
 │   ├── App.jsx               # Selects the visible view from the URL fragment
 │   ├── index.css             # Layout and styles
+│   ├── loading.css           # First-paint loading screen and wheel animation
 │   └── main.jsx              # React entry point
-├── index.html                # Vite HTML entry point
+├── index.html                # Vite entry point and pre-React loading screen
 ├── package.json              # Scripts and dependencies
 ├── vite.config.js            # GitHub Pages base path
 └── README.md                 # Local commands and content editing examples
