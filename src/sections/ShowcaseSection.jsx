@@ -1,7 +1,7 @@
 import ExternalLinks from '../components/ExternalLinks.jsx'
-import { showcases } from '../data/projects.js'
+import { getContentAssetURL } from '../data/publicContent.js'
 
-export default function ShowcaseSection({ showcase }) {
+export default function ShowcaseSection({ showcase, showcases }) {
   return (
     <>
       <nav className="showcase-nav" aria-label="Showcase pages">
@@ -13,18 +13,22 @@ export default function ShowcaseSection({ showcase }) {
       </nav>
       {showcase.projects.length > 0 ? (
         <ul className="project-list">
-          {showcase.projects.map((project) => (
-            <li className="project-card" key={project.id}>
-              <article>
-                {project.image && (
-                  <img src={project.image} alt={project.imageAlt ?? ''} loading="lazy" />
-                )}
-                <h2>{project.title}</h2>
-                <p>{project.summary}</p>
-                <ExternalLinks links={project.links ?? []} />
-              </article>
-            </li>
-          ))}
+          {showcase.projects.map((project) => {
+            const imageURL = getContentAssetURL(project.image)
+
+            return (
+              <li className="project-card" key={project.id}>
+                <article>
+                  {imageURL && (
+                    <img src={imageURL} alt={project.imageAlt ?? ''} loading="lazy" />
+                  )}
+                  <h2>{project.title}</h2>
+                  <p>{project.summary}</p>
+                  <ExternalLinks links={project.links ?? []} />
+                </article>
+              </li>
+            )
+          })}
         </ul>
       ) : (
         <p className="empty-state">No projects published yet.</p>

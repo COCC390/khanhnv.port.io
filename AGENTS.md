@@ -36,7 +36,7 @@
 - Use two spaces for indentation, single quotes in JavaScript, and omit semicolons.
 - Keep lines near or below 100 characters where practical.
 - Use descriptive names and focused React components. Use `URL`, `API`, and `ID` capitalization in names.
-- Keep portfolio content and project metadata in `src/data/`; avoid duplicating content across components.
+- Keep editable portfolio content and project metadata in `public/content/`; keep its loaders in `src/data/`.
 - Use local React state for simple interactions. Add a shared state library only when the app's needs justify it and the user agrees.
 - Keep components accessible: use semantic elements, keyboard-operable controls, useful image alt text, and visible focus states.
 - Respect reduced-motion preferences for nonessential animation.
@@ -53,7 +53,7 @@
 - Build tool: Vite.
 - Styling: CSS; add a styling library only if requested or already used by the project.
 - State: React component state for character expressions, dialogue, menus, and other local interactions.
-- Static portfolio information: `src/data/`.
+- Static portfolio information and the owner's Word CV: `public/content/`.
 - Reusable UI: `src/components/`; page areas: `src/sections/`.
 - Assets imported by code belong in `src/assets/`. Assets that need a stable public URL belong in `public/`.
 - Do not add backend frameworks, server-side rendering, a database, or runtime environment variables for this GitHub Pages site.

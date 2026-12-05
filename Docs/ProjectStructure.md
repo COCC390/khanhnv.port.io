@@ -6,14 +6,16 @@ views and a CV view. About and Contact open as dialogs on Home.
 ```text
 khanhnv.port.io/
 ├── Docs/                     # Architecture, coding rules, and this document
+├── public/content/
+│   ├── portfolio.json        # Editable home, popup, and showcase content
+│   └── cv.docx               # Word CV provided by the portfolio owner
 ├── public/licenses/          # License distributed with the bundled font
 ├── src/
 │   ├── assets/               # Figma artwork, speech bubble tail, and pixel font
 │   ├── components/           # Navigation, speech bubble, dialogs, and content links
 │   ├── data/
-│   │   ├── cv.js             # CV summary and sections
-│   │   ├── profile.js        # Home introduction and About and Contact copy
-│   │   └── projects.js       # Unity and Android showcase data
+│   │   ├── publicContent.js  # Loads the config and resolves content file URLs
+│   │   └── wordDocument.js   # Reads basic Word CV structure for the preview
 │   ├── sections/             # Hero, Showcase, and CV views
 │   ├── App.jsx               # Selects the visible view from the URL fragment
 │   ├── index.css             # Layout and styles
@@ -24,7 +26,8 @@ khanhnv.port.io/
 └── README.md                 # Local commands and content editing examples
 ```
 
-Import artwork from `src/assets/`. Use `public/` for any future assets that need a stable URL.
+Import application artwork from `src/assets/`. Put editable content and project images in
+`public/content/` so their URLs remain stable.
 Vite writes generated production files to `dist/`.
 
 ## Navigation
@@ -32,8 +35,8 @@ Vite writes generated production files to `dist/`.
 - Home is available at the base URL or `#home`.
 - The Showcase menu opens `#showcase/unity`. Links on both Showcase views switch between
   `#showcase/unity` and `#showcase/android`.
-- `#cv` opens the CV view.
-- About and Contact use browser dialogs on Home and load their content from `profile.js`.
+- `#cv` opens the configured Word CV preview and download. The default file is `cv.docx`.
+- About and Contact use browser dialogs on Home and load their content from `portfolio.json`.
 
 ## Local development
 

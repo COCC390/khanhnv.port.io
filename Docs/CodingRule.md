@@ -30,11 +30,11 @@ Boolean nên dùng tiền tố như `is`, `has` hoặc `can`, ví dụ `isActive
 
 - Dùng function component và hooks; không tạo class component.
 - Giữ component tập trung vào giao diện và tương tác gần với giao diện đó.
-- Đặt nội dung portfolio trong `src/data/`, không sao chép cùng nội dung vào nhiều component.
+- Đặt nội dung portfolio trong `public/content/`, tập trung mã đọc nội dung ở `src/data/`.
 - Dùng `useState` cho state cục bộ như lời thoại, menu đang mở hoặc biểu cảm nhân vật.
 - Chỉ tạo custom hook khi logic được tái sử dụng hoặc component sẽ rõ ràng hơn nhờ tách logic.
 - Tránh `useMemo`, `useCallback` và state management library nếu chưa có vấn đề cụ thể cần giải quyết.
-- Không gọi API hoặc thêm data fetching cho nội dung có thể lưu dưới dạng dữ liệu tĩnh.
+- Đọc nội dung từ các tệp tĩnh cùng website. Không thêm API cho nội dung portfolio.
 - Dùng thẻ HTML semantic. Nút tương tác phải dùng được bằng bàn phím, có focus state dễ thấy và có nhãn dễ hiểu.
 - Ảnh có ý nghĩa cần `alt` phù hợp; ảnh trang trí dùng `alt=""`.
 - Tôn trọng `prefers-reduced-motion` cho animation không thiết yếu.

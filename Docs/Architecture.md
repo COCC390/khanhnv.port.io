@@ -9,7 +9,7 @@
 | UI | React + JavaScript/JSX | Chia giao diện thành component có thể tái sử dụng |
 | Build tool | Vite | Chạy môi trường phát triển và tạo bản build tĩnh |
 | Styling | CSS | Layout, giao diện responsive và hiệu ứng nhân vật |
-| Nội dung portfolio | Dữ liệu tĩnh trong `src/data/` | Thông tin dự án, kỹ năng, liên kết và mô tả |
+| Nội dung portfolio | Tệp tĩnh trong `public/content/` | Cấu hình JSON, hình dự án và CV Word |
 | Tương tác | React state, CSS animation và browser APIs | Lời thoại, biểu cảm, điều hướng và tương tác nhân vật |
 | Hosting | GitHub Pages | Phục vụ các tệp HTML, CSS, JavaScript và asset tĩnh |
 | Deploy | GitHub Actions | Build và xuất bản site khi cập nhật repository |
@@ -33,11 +33,11 @@ flowchart LR
 
 ## 3. Luồng nội dung và tương tác
 
-1. Nội dung dự án được khai báo trong `src/data/projects.js`.
+1. Trình duyệt tải `public/content/portfolio.json` từ cùng website.
 2. `ShowcaseSection` đọc dữ liệu và hiển thị danh sách dự án Unity hoặc Android.
 3. Khách truy cập chuyển giữa hai trang Showcase qua URL fragment và mở các liên kết trong dữ liệu dự án.
-4. `HeroSection` hiển thị lời chào và mở popup About hoặc Contact từ `src/data/profile.js`.
-5. Trang CV đọc nội dung từ `src/data/cv.js`. Popup Contact hỗ trợ liên kết HTTPS và `mailto:`.
+4. `HeroSection` hiển thị lời chào và mở popup About hoặc Contact từ cấu hình JSON. Popup hỗ trợ liên kết HTTPS và `mailto:`.
+5. Trang CV tải file `.docx` khi người dùng vào trang, đọc nội dung để xem nhanh và cung cấp liên kết tải bản gốc.
 
 `HeroScene` dùng các lớp ảnh từ Figma. Canvas WebGL làm chuyển động phần cỏ trong ảnh nền. SVG/CSS điều khiển đèn, khói, thiêu thân và chuyển động chờ của nhân vật. Cảnh tạm dừng khi mở popup và tắt chuyển động khi trình duyệt báo `prefers-reduced-motion`.
 
@@ -45,21 +45,8 @@ Không gửi dữ liệu của khách truy cập tới máy chủ và không lư
 
 ## 4. Dữ liệu portfolio
 
-Dữ liệu là các object JavaScript tĩnh, ví dụ:
-
-```js
-export const projects = [
-  {
-    id: 'vocabulary-trainer',
-    title: 'Vocabulary Trainer',
-    summary: 'An Android app for saving and practicing vocabulary.',
-    technologies: ['Kotlin', 'Jetpack Compose', 'Room'],
-    links: {
-      source: 'https://github.com/COCC390/example',
-    },
-  },
-]
-```
+Cấu hình JSON giữ `profile`, `showcases` và `cv.file`. Đường dẫn ảnh và file Word tính từ
+`public/content/`. Xem ví dụ chỉnh nội dung trong `README.md`.
 
 - Chỉ thêm các trường thực sự được giao diện sử dụng.
 - Không lưu thông tin nhạy cảm, thông tin cá nhân không cần thiết hoặc token trong dữ liệu này.
@@ -71,9 +58,9 @@ Cấu trúc chi tiết nằm trong `ProjectStructure.md`. Các ranh giới chín
 
 - `src/components/`: menu điều hướng, lời chào, popup và danh sách liên kết dùng chung.
 - `src/sections/`: các màn hình trang chủ, Showcase và CV.
-- `src/data/`: nội dung tĩnh được hiển thị trên site.
+- `src/data/`: mã tải nội dung tĩnh và đọc bản xem nhanh Word.
 - `src/assets/`: hình ảnh và sprite được import trong mã nguồn.
-- `public/`: tệp cần URL cố định như favicon hoặc CV tải xuống.
+- `public/`: tệp cần URL cố định, gồm thư mục `content/` để cập nhật portfolio và CV.
 
 ## 6. Giới hạn triển khai
 

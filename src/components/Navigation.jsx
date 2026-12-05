@@ -1,13 +1,11 @@
-import { showcases } from '../data/projects.js'
+export default function Navigation({ showcaseID, onOpenPopup }) {
+  const menuItems = [
+    { label: 'Portfolio / Showcase', href: `#showcase/${showcaseID}` },
+    { label: 'CV', href: '#cv' },
+    { label: 'About me', popup: 'about' },
+    { label: 'Contact', popup: 'contact' },
+  ]
 
-const menuItems = [
-  { label: 'Portfolio / Showcase', href: `#showcase/${showcases[0].id}` },
-  { label: 'CV', href: '#cv' },
-  { label: 'About me', popup: 'about' },
-  { label: 'Contact', popup: 'contact' },
-]
-
-export default function Navigation({ onOpenPopup }) {
   return (
     <nav className="hero-menu" aria-label="Portfolio menu">
       <ul>

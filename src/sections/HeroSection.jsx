@@ -3,9 +3,8 @@ import DialogueBox from '../components/DialogueBox.jsx'
 import HeroScene from '../components/HeroScene.jsx'
 import InfoDialog from '../components/InfoDialog.jsx'
 import Navigation from '../components/Navigation.jsx'
-import { profile } from '../data/profile.js'
 
-export default function HeroSection({ mainRef }) {
+export default function HeroSection({ mainRef, profile, firstShowcase }) {
   const [activePopup, setActivePopup] = useState(null)
 
   return (
@@ -14,7 +13,7 @@ export default function HeroSection({ mainRef }) {
         <HeroScene isPaused={activePopup !== null} />
         <DialogueBox introduction={profile.introduction} />
       </div>
-      <Navigation onOpenPopup={setActivePopup} />
+      <Navigation showcaseID={firstShowcase.id} onOpenPopup={setActivePopup} />
       {activePopup && (
         <InfoDialog content={profile[activePopup]} onClose={() => setActivePopup(null)} />
       )}

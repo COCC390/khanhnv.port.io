@@ -301,8 +301,7 @@ body:has(dialog[open]) {
 }
 
 .empty-state,
-.project-list,
-.cv__section {
+.project-list {
   margin-top: 28px;
 }
 
@@ -345,11 +344,37 @@ body:has(dialog[open]) {
   font-size: 1.35rem;
 }
 
-.cv__section {
+.cv__download {
+  justify-self: start;
+  padding: 8px 0;
+}
+
+.cv__preview {
   display: grid;
-  gap: 16px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+  gap: 12px;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+
+.cv__preview :is(p, li, h2, h3) {
+  white-space: pre-wrap;
+}
+
+.cv__table {
+  overflow-x: auto;
+}
+
+.cv__table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cv__table td {
+  padding: 8px;
+  border: 1px solid var(--line);
+  vertical-align: top;
 }
 
 @media (max-width: 900px), (max-aspect-ratio: 1 / 1) {

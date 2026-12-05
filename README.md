@@ -11,35 +11,34 @@ npm run dev
 
 Vite in URL để mở trình duyệt. Dùng `npm run build` để tạo bản tĩnh trong `dist/`.
 
-## Chỉnh nội dung
+## Chỉnh nội dung trong `public/content/`
 
-| Nội dung | File | Cách chỉnh |
+| Nội dung | Vị trí | Cách chỉnh |
 | --- | --- | --- |
-| Lời chào trên trang chủ | `src/data/profile.js` | Sửa `introduction.greeting` và `introduction.lines`. |
-| Popup About me và Contact | `src/data/profile.js` | Mỗi chuỗi trong `paragraphs` là một đoạn. Thêm liên kết vào `links` theo mẫu dưới đây. |
-| Unity Games và Android Apps | `src/data/projects.js` | Thêm mục vào `projects` của trang tương ứng. Mỗi mục có `id`, `title`, `summary` và có thể thêm `links`, `image`, `imageAlt`. |
-| CV | `src/data/cv.js` | Điền `summary` và thêm mục vào `sections`. Mỗi section có `title` và `entries`. |
+| Lời chào trên trang chủ | `portfolio.json` → `profile.introduction` | Sửa `greeting` và `lines`. |
+| Popup About me và Contact | `portfolio.json` → `profile.about` và `profile.contact` | Mỗi chuỗi trong `paragraphs` là một đoạn. Liên kết dùng `links`. |
+| Unity Games và Android Apps | `portfolio.json` → `showcases` | Thêm mục vào `projects` của trang tương ứng. |
+| CV | `cv.docx` | Chép hoặc thay bản Word tại `public/content/cv.docx`. Nếu đổi tên file, cập nhật `cv.file` trong `portfolio.json`. |
 
-Ví dụ dữ liệu cho popup Contact:
+Một dự án trong mảng `projects` có dạng sau.
 
-```js
-contact: {
-  title: 'Contact',
-  paragraphs: ['Feel free to get in touch.'],
-  links: [{ label: 'Email', url: 'mailto:you@example.com' }],
-},
-```
-
-Ví dụ dữ liệu cho một mục CV:
-
-```js
+```json
 {
-  title: 'Experience',
-  entries: [
-    { title: 'Unity Developer', detail: 'Studio · 2024–2026', description: 'Your role and work.' },
-  ],
-},
+  "id": "my-game",
+  "title": "My Game",
+  "summary": "A 2D platformer built with Unity.",
+  "image": "images/my-game.png",
+  "imageAlt": "Screenshot from My Game",
+  "links": [{ "label": "Play demo", "url": "https://example.com/demo" }]
+}
 ```
+
+Đặt ảnh mẫu ở `public/content/images/my-game.png`. `image`, `imageAlt` và `links` là tùy chọn.
+Với Contact, một mục trong `links` có thể là `{ "label": "Email", "url": "mailto:you@example.com" }`.
+
+Trang CV hiển thị bản xem nhanh gồm chữ, tiêu đề, danh sách và bảng. Nút tải Word mở bản gốc với
+bố cục và hình ảnh đầy đủ. Bạn có thể sửa `portfolio.json` bằng trình soạn thảo văn bản hoặc ngay
+trên GitHub. Commit thay đổi trong `public/content/` lên `main` để GitHub Actions cập nhật site.
 
 Trang Showcase có hai địa chỉ `#showcase/unity` và `#showcase/android`. Trang CV dùng `#cv`.
 Vite dùng base `/khanhnv.port.io/` cho repository hiện tại trên GitHub Pages.
