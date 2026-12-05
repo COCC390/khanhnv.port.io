@@ -24,16 +24,25 @@ Một dự án trong mảng `projects` có dạng sau.
 
 ```json
 {
-  "id": "my-game",
-  "title": "My Game",
-  "summary": "A 2D platformer built with Unity.",
-  "image": "images/my-game.png",
-  "imageAlt": "Screenshot from My Game",
-  "links": [{ "label": "Play demo", "url": "https://example.com/demo" }]
+  "id": "my-app",
+  "title": "My App",
+  "icon": "images/my-app-icon.png",
+  "summary": "An Android app for saving and practicing vocabulary.",
+  "links": [
+    { "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=com.example.myapp" },
+    { "label": "GitHub", "url": "https://github.com/your-name/my-app" }
+  ],
+  "images": [
+    { "src": "images/my-app-practice.png", "alt": "Vocabulary practice in My App" },
+    { "src": "images/my-app-progress.png", "alt": "Weekly progress in My App" }
+  ]
 }
 ```
 
-Đặt ảnh mẫu ở `public/content/images/my-game.png`. `image`, `imageAlt` và `links` là tùy chọn.
+Đặt file icon và ảnh minh họa trong `public/content/images/`, rồi điền đường dẫn tương đối như
+trong ví dụ. `icon`, `images` và `links` là tùy chọn. Mỗi dự án dùng một `id` riêng.
+`alt` mô tả nội dung ảnh cho người dùng trình đọc màn hình. Với cú pháp một ảnh `image` và
+`imageAlt`, website hiện ảnh đó trước các ảnh trong `images`.
 Với Contact, một mục trong `links` có thể là `{ "label": "Email", "url": "mailto:you@example.com" }`.
 
 Trang CV hiển thị bản xem nhanh gồm chữ, tiêu đề, danh sách và bảng. Nút tải Word mở bản gốc với

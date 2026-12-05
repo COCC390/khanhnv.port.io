@@ -345,11 +345,37 @@ body:has(dialog[open]) {
   gap: 12px;
 }
 
-.project-card img {
+.project-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.project-card__icon {
+  flex: none;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.project-card__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.project-card__image {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+}
+
+.project-card__gallery > li:not(:only-child) .project-card__image {
+  object-fit: contain;
+  background: var(--background);
 }
 
 .external-links {

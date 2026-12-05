@@ -27,17 +27,42 @@ export default function ShowcaseSection({ showcase, showcases, onReady }) {
       {showcase.projects.length > 0 ? (
         <ul className="project-list" ref={projectsRef}>
           {showcase.projects.map((project) => {
-            const imageURL = getContentAssetURL(project.image)
+            const iconURL = getContentAssetURL(project.icon)
+            const images = [
+              { src: project.image, alt: project.imageAlt },
+              ...(Array.isArray(project.images) ? project.images : []),
+            ].map((image) => ({
+              url: getContentAssetURL(image?.src),
+              alt: typeof image?.alt === 'string' ? image.alt : '',
+            })).filter(({ url }) => url)
 
             return (
               <li className="project-card" key={project.id}>
                 <article>
-                  {imageURL && (
-                    <img src={imageURL} alt={project.imageAlt ?? ''} loading="lazy" />
-                  )}
-                  <h2>{project.title}</h2>
+                  <header className="project-card__header">
+                    {iconURL && (
+                      <img
+                        className="project-card__icon"
+                        src={iconURL}
+                        alt=""
+                        width="52"
+                        height="52"
+                        loading="lazy"
+                      />
+                    )}
+                    <h2>{project.title}</h2>
+                  </header>
                   <p>{project.summary}</p>
                   <ExternalLinks links={project.links ?? []} />
+                  {images.length > 0 && (
+                    <ul className="project-card__gallery">
+                      {images.map(({ url, alt }, index) => (
+                        <li key={`${url}-${index}`}>
+                          <img className="project-card__image" src={url} alt={alt} loading="lazy" />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </article>
               </li>
             )
