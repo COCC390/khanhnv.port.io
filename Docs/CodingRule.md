@@ -47,7 +47,7 @@ Boolean nên dùng tiền tố như `is`, `has` hoặc `can`, ví dụ `isActive
 - Thiết kế responsive cho màn hình điện thoại và desktop.
 - Ưu tiên kích thước ảnh phù hợp và định dạng nén; tránh tải asset lớn nếu không cần thiết.
 - Asset import từ mã nguồn đặt trong `src/assets/`; tệp cần đường dẫn công khai ổn định đặt trong `public/`.
-- Khi tham chiếu asset, phải hỗ trợ base path `/Portfolio/` của GitHub Pages; không mặc định site nằm ở `/`.
+- Khi tham chiếu asset, phải hỗ trợ base path của GitHub Pages; không mặc định site nằm ở `/`.
 
 ## 5. Phạm vi static site và bảo mật
 

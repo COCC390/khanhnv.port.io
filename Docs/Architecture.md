@@ -34,10 +34,12 @@ flowchart LR
 ## 3. Luồng nội dung và tương tác
 
 1. Nội dung dự án được khai báo trong `src/data/projects.js`.
-2. `ProjectsSection` đọc dữ liệu và render các `ProjectCard`.
-3. Khách truy cập chọn một dự án để mở trang chi tiết, video hoặc bản chơi thử qua liên kết.
-4. Nhân vật trong `HeroSection` có thể phản hồi thao tác bằng lời thoại hoặc biểu cảm được điều khiển bằng state của React.
-5. Nút liên hệ dùng `mailto:` hoặc liên kết tới hồ sơ bên ngoài.
+2. `ShowcaseSection` đọc dữ liệu và hiển thị danh sách dự án Unity hoặc Android.
+3. Khách truy cập chuyển giữa hai trang Showcase qua URL fragment và mở các liên kết trong dữ liệu dự án.
+4. `HeroSection` hiển thị lời chào và mở popup About hoặc Contact từ `src/data/profile.js`.
+5. Trang CV đọc nội dung từ `src/data/cv.js`. Popup Contact hỗ trợ liên kết HTTPS và `mailto:`.
+
+`HeroScene` dùng các lớp ảnh từ Figma. Canvas WebGL làm chuyển động phần cỏ trong ảnh nền. SVG/CSS điều khiển đèn, khói, thiêu thân và chuyển động chờ của nhân vật. Cảnh tạm dừng khi mở popup và tắt chuyển động khi trình duyệt báo `prefers-reduced-motion`.
 
 Không gửi dữ liệu của khách truy cập tới máy chủ và không lưu state tương tác sau khi đóng hoặc tải lại trang.
 
@@ -67,15 +69,15 @@ export const projects = [
 
 Cấu trúc chi tiết nằm trong `ProjectStructure.md`. Các ranh giới chính:
 
-- `src/components/`: các mảnh giao diện dùng lại như nhân vật, hộp thoại, điều hướng và thẻ dự án.
-- `src/sections/`: các khu vực lớn trên trang như giới thiệu, dự án, về tôi và liên hệ.
+- `src/components/`: menu điều hướng, lời chào, popup và danh sách liên kết dùng chung.
+- `src/sections/`: các màn hình trang chủ, Showcase và CV.
 - `src/data/`: nội dung tĩnh được hiển thị trên site.
 - `src/assets/`: hình ảnh và sprite được import trong mã nguồn.
 - `public/`: tệp cần URL cố định như favicon hoặc CV tải xuống.
 
 ## 6. Giới hạn triển khai
 
-- Repository `Portfolio` cần cấu hình Vite `base: '/Portfolio/'`.
+- Repository hiện tại dùng Vite `base: '/khanhnv.port.io/'`.
 - Nếu đổi tên repository, cập nhật `base` và kiểm tra lại các đường dẫn asset.
 - Dùng GitHub Actions làm nguồn deploy trong Settings → Pages.
 - Không đặt asset hoặc route theo giả định rằng website chạy ở domain root.

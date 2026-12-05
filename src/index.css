@@ -1,0 +1,395 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('./assets/press-start-2p.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root,
+dialog::backdrop {
+  --wheel-cursor: url('./assets/cursor-wheel-pixel.png') 16 16;
+  cursor: var(--wheel-cursor), auto;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #262231;
+  --panel: #322b3f;
+  --button: #484052;
+  --button-hover: #5c4b5a;
+  --line: #8a7180;
+  --cream: #f3e6cf;
+  --peach: #e7a27b;
+  --coral: #de7664;
+  --pixel-font: 'Press Start 2P', monospace;
+  color: var(--cream);
+  background: var(--background);
+  font: 100% / 1.65 system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+a {
+  color: var(--peach);
+  text-underline-offset: 0.25em;
+}
+
+a,
+button {
+  cursor: var(--wheel-cursor), pointer;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.hero {
+  --menu-left: 4.861111%;
+  --menu-width: clamp(224px, 24vw, 306px);
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  background: #43394f;
+}
+
+.hero__stage {
+  /* Favor the ground in the crop on screens wider than the artwork. */
+  --scene-bottom: min(0px, calc((100cqh - 62.5cqw) / 5));
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: clip;
+}
+
+.hero__scene {
+  position: absolute;
+  inset: auto auto var(--scene-bottom) 50%;
+  display: block;
+  width: max(100%, 160cqh);
+  height: max(100%, 62.5cqw);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hero-menu {
+  position: absolute;
+  top: 50%;
+  left: var(--menu-left);
+  width: var(--menu-width);
+  transform: translateY(-50%);
+}
+
+.hero-menu ul {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-item {
+  --menu-accent: var(--peach);
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--button);
+  color: var(--cream);
+  font: 10px / 1.5 var(--pixel-font);
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.menu-item__index {
+  color: var(--menu-accent);
+  font-size: 9px;
+}
+
+.menu-item__cursor {
+  color: var(--menu-accent);
+  font-size: 12px;
+  text-align: center;
+}
+
+.menu-item__cursor::before {
+  content: '›';
+}
+
+@media (hover: hover) {
+  .menu-item:hover {
+    --menu-accent: var(--panel);
+    border-color: var(--cream);
+    background: var(--coral);
+    color: var(--panel);
+    box-shadow: inset 0 0 0 1px var(--cream);
+  }
+
+  .menu-item:hover .menu-item__cursor::before {
+    content: '▶';
+  }
+}
+
+.hero-dialogue {
+  /* Use the scene's 960 × 600 coordinates. The head is 246 units from the bottom. */
+  --scene-unit: max(calc(100cqw / 960), calc(100cqh / 600));
+  --tail-height: 16px;
+  position: absolute;
+  top: calc(100% - var(--scene-bottom) - 246 * var(--scene-unit) - 14px);
+  left: calc(50% - 32 * var(--scene-unit));
+  width: 230px;
+  transform: translate(-50%, calc(-100% - var(--tail-height)));
+  font: 8px / 1 var(--pixel-font);
+  text-transform: uppercase;
+  filter: drop-shadow(4px 4px 0 rgb(20 15 28 / 24%));
+}
+
+.hero-dialogue__box {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 76px;
+  padding: 16px 18px 15px;
+  border: 2px solid var(--cream);
+  border-radius: 3px;
+  background: rgb(50 43 63 / 84%);
+}
+
+.hero-dialogue h1 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--peach);
+  font: inherit;
+}
+
+.hero-dialogue h1::before {
+  flex: 0 0 9px;
+  height: 9px;
+  background: var(--coral);
+  content: '';
+}
+
+.hero-dialogue p {
+  display: grid;
+  row-gap: 4px;
+}
+
+.hero-dialogue::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 24px;
+  height: var(--tail-height);
+  transform: translateX(-50%);
+  background: var(--cream);
+  clip-path: polygon(0 0, 50% 100%, 100% 0, 88% 0, 50% 76%, 12% 0);
+  content: '';
+}
+
+.info-dialog {
+  width: min(540px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  border: 2px solid var(--cream);
+  border-radius: 3px;
+  color: var(--cream);
+  background: var(--panel);
+  box-shadow: 6px 6px rgb(20 15 28 / 60%);
+}
+
+.info-dialog::backdrop {
+  background: rgb(20 15 28 / 72%);
+}
+
+.info-dialog__content {
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 4vw, 30px);
+}
+
+.info-dialog__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.info-dialog h2,
+.content-page h1 {
+  font-family: var(--pixel-font);
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.info-dialog h2 {
+  font-size: 14px;
+}
+
+.dialog-close,
+.showcase-nav a {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--cream);
+  background: var(--button);
+  text-decoration: none;
+}
+
+.dialog-close:hover,
+.showcase-nav a:hover {
+  background: var(--button-hover);
+}
+
+.dialog-close {
+  min-height: 44px;
+}
+
+.content-page {
+  width: min(100%, 1000px);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: clamp(24px, 6vw, 70px) clamp(20px, 5vw, 60px);
+}
+
+.content-page h1 {
+  margin-block: 30px 22px;
+  font-size: clamp(18px, 3vw, 28px);
+}
+
+.home-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.showcase-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.showcase-nav [aria-current='page'] {
+  border-color: var(--cream);
+  color: var(--panel);
+  background: var(--coral);
+}
+
+.empty-state,
+.project-list,
+.cv__section {
+  margin-top: 28px;
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 224px), 1fr));
+  gap: 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.project-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.project-card article,
+.cv {
+  display: grid;
+  gap: 12px;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.external-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.cv__name {
+  font-size: 1.35rem;
+}
+
+.cv__section {
+  display: grid;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 1 / 1) {
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: max(640px, 100svh);
+    padding: 24px 20px max(24px, env(safe-area-inset-bottom));
+    background: #292627;
+  }
+
+  .hero__stage {
+    bottom: auto;
+    height: calc(100% - clamp(175px, 30vw, 245px));
+  }
+
+  .hero__scene {
+    mask-image: linear-gradient(to bottom, #000 89%, transparent 100%);
+  }
+
+  .hero-menu {
+    position: relative;
+    inset: auto;
+    width: min(100%, 306px);
+    transform: none;
+  }
+
+  .hero-menu ul {
+    gap: 8px;
+  }
+
+  .menu-item {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero__stage {
+    /* Keep the front lights and the moths in frame on narrow screens. */
+    width: calc(100% + min(26vw, 100px));
+  }
+}
