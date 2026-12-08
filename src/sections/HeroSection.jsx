@@ -3,11 +3,13 @@ import DialogueBox from '../components/DialogueBox.jsx'
 import HeroScene from '../components/HeroScene.jsx'
 import InfoDialog from '../components/InfoDialog.jsx'
 import Navigation from '../components/Navigation.jsx'
+import SettingsDialog from '../components/SettingsDialog.jsx'
 
 export default function HeroSection({
-  mainRef, profile, firstShowcase, isStarting, isOpening, onReady, onOpeningEnd,
+  mainRef, profile, firstShowcase, isStarting, isOpening, onReady, onOpeningEnd, musicSettings,
 }) {
   const [activePopup, setActivePopup] = useState(null)
+  const closePopup = () => setActivePopup(null)
 
   function handleOpeningEnd(event) {
     if (event.animationName === 'hero-tilt-down') onOpeningEnd()
@@ -29,8 +31,10 @@ export default function HeroSection({
         <DialogueBox introduction={profile.introduction} />
       </div>
       <Navigation showcaseID={firstShowcase.id} onOpenPopup={setActivePopup} />
-      {activePopup && (
-        <InfoDialog content={profile[activePopup]} onClose={() => setActivePopup(null)} />
+      {activePopup === 'settings' ? (
+        <SettingsDialog music={musicSettings} onClose={closePopup} />
+      ) : activePopup && (
+        <InfoDialog content={profile[activePopup]} onClose={closePopup} />
       )}
     </main>
   )

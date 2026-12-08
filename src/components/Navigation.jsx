@@ -4,6 +4,7 @@ export default function Navigation({ showcaseID, onOpenPopup }) {
     { label: 'CV', href: '#cv' },
     { label: 'About me', popup: 'about' },
     { label: 'Contact', popup: 'contact' },
+    { label: 'Settings', popup: 'settings' },
   ]
 
   return (

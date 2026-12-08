@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { loadPortfolioContent } from './data/publicContent.js'
+import useBackgroundMusic from './data/useBackgroundMusic.js'
 import CVSection from './sections/CVSection.jsx'
 import HeroSection from './sections/HeroSection.jsx'
 import ShowcaseSection from './sections/ShowcaseSection.jsx'
@@ -13,6 +14,7 @@ function getCurrentPage(showcases) {
 }
 
 function Portfolio({ profile, showcases, cv }) {
+  const { audioProps, settings: musicSettings } = useBackgroundMusic()
   const [page, setPage] = useState(() => getCurrentPage(showcases))
   const [phase, setPhase] = useState('loading')
   const [readyPage, setReadyPage] = useState(null)
@@ -68,37 +70,39 @@ function Portfolio({ profile, showcases, cv }) {
     }
   }, [page, title])
 
-  if (page === 'home') {
-    return (
-      <HeroSection
-        mainRef={mainRef}
-        profile={profile}
-        firstShowcase={showcases[0]}
-        isStarting={isStarting}
-        isOpening={phase === 'opening'}
-        onReady={onReady}
-        onOpeningEnd={() => setPhase('ready')}
-      />
-    )
-  }
-
   return (
-    <main
-      className="content-page"
-      ref={mainRef}
-      tabIndex={-1}
-      aria-labelledby="page-title"
-      inert={isStarting}
-      data-startup-ready={isStarting ? undefined : ''}
-    >
-      <a className="home-link" href="#home">← Home</a>
-      <h1 id="page-title">{title}</h1>
-      {showcase ? (
-        <ShowcaseSection showcase={showcase} showcases={showcases} onReady={onReady} />
+    <>
+      <audio {...audioProps} />
+      {page === 'home' ? (
+        <HeroSection
+          mainRef={mainRef}
+          profile={profile}
+          firstShowcase={showcases[0]}
+          isStarting={isStarting}
+          isOpening={phase === 'opening'}
+          onReady={onReady}
+          onOpeningEnd={() => setPhase('ready')}
+          musicSettings={musicSettings}
+        />
       ) : (
-        <CVSection name={profile.name} file={cv?.file} onReady={onReady} />
+        <main
+          className="content-page"
+          ref={mainRef}
+          tabIndex={-1}
+          aria-labelledby="page-title"
+          inert={isStarting}
+          data-startup-ready={isStarting ? undefined : ''}
+        >
+          <a className="home-link" href="#home">← Home</a>
+          <h1 id="page-title">{title}</h1>
+          {showcase ? (
+            <ShowcaseSection showcase={showcase} showcases={showcases} onReady={onReady} />
+          ) : (
+            <CVSection name={profile.name} file={cv?.file} onReady={onReady} />
+          )}
+        </main>
       )}
-    </main>
+    </>
   )
 }
 

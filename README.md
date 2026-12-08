@@ -51,3 +51,18 @@ trên GitHub. Commit thay đổi trong `public/content/` lên `main` để GitHu
 
 Trang Showcase có hai địa chỉ `#showcase/unity` và `#showcase/android`. Trang CV dùng `#cv`.
 Vite dùng base `/khanhnv.port.io/` cho repository hiện tại trên GitHub Pages.
+
+## Thêm nhạc nền
+
+Chép các bài nhạc vào `public/content/sound/`. Nên dùng MP3 để tương thích với nhiều trình duyệt.
+Thứ tự phát dựa trên tên file, ví dụ `01-night-drive.mp3`, `02-sunset.mp3`. Một bài sẽ lặp lại
+chính nó. Nhiều bài sẽ chạy lần lượt rồi quay về bài đầu.
+
+Nhạc mặc định tắt khi khách truy cập lần đầu. Khách có thể bật hoặc tắt trong
+**05 Settings → Background music** trên trang chủ. Website nhớ lựa chọn trên cùng trình duyệt.
+Nếu khách đã bật nhưng trình duyệt chặn tự phát, nhạc sẽ thử phát lại khi họ nhấp hoặc chạm trang.
+Nhạc đang phát tiếp tục khi chuyển sang Showcase hoặc CV. Nếu thư mục trống, khách vẫn có thể
+tắt lựa chọn đã lưu.
+
+Vite tạo danh sách từ thư mục nhạc khi build. Khi thêm, xóa hoặc đổi tên file, commit và push lên
+`main` để workflow hiện tại build lại và cập nhật nhạc trên GitHub Pages.

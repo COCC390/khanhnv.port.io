@@ -9,7 +9,7 @@
 | UI | React + JavaScript/JSX | Chia giao diện thành component có thể tái sử dụng |
 | Build tool | Vite | Chạy môi trường phát triển và tạo bản build tĩnh |
 | Styling | CSS | Layout, giao diện responsive và hiệu ứng nhân vật |
-| Nội dung portfolio | Tệp tĩnh trong `public/content/` | Cấu hình JSON, hình dự án và CV Word |
+| Nội dung portfolio | Tệp tĩnh trong `public/content/` | Cấu hình JSON, hình dự án, CV Word và nhạc nền |
 | Tương tác | React state, CSS animation và browser APIs | Lời thoại, biểu cảm, điều hướng và tương tác nhân vật |
 | Hosting | GitHub Pages | Phục vụ các tệp HTML, CSS, JavaScript và asset tĩnh |
 | Deploy | GitHub Actions | Build và xuất bản site khi cập nhật repository |
@@ -38,10 +38,15 @@ flowchart LR
 3. Khách truy cập chuyển giữa hai trang Showcase qua URL fragment và mở các liên kết trong dữ liệu dự án.
 4. `HeroSection` hiển thị lời chào và mở popup About hoặc Contact từ cấu hình JSON. Popup hỗ trợ liên kết HTTPS và `mailto:`.
 5. Trang CV tải file `.docx` khi người dùng vào trang, đọc nội dung để xem nhanh và cung cấp liên kết tải bản gốc.
+6. **Settings** trên Home cho phép bật nhạc nền. Một phần tử `<audio>` dùng chung cho các trang,
+   và tải bài khi khách bật hoặc quay lại với lựa chọn đã bật. Nếu trình duyệt chặn tự phát,
+   thao tác nhấp hoặc chạm của khách sẽ thử phát lại. Vite tạo danh sách từ tên file trong
+   `public/content/sound/` khi build.
 
 `HeroScene` dùng các lớp ảnh từ Figma. Canvas WebGL làm chuyển động phần cỏ trong ảnh nền. SVG/CSS điều khiển đèn, khói, thiêu thân và chuyển động chờ của nhân vật. Cảnh tạm dừng khi mở popup và tắt chuyển động khi trình duyệt báo `prefers-reduced-motion`.
 
-Không gửi dữ liệu của khách truy cập tới máy chủ và không lưu state tương tác sau khi đóng hoặc tải lại trang.
+Site lưu riêng lựa chọn bật hoặc tắt nhạc trong `localStorage` trên trình duyệt của khách.
+Lựa chọn chỉ được dùng tại chỗ để khôi phục cài đặt ở lần truy cập sau.
 
 ## 4. Dữ liệu portfolio
 

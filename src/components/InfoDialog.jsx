@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import ExternalLinks from './ExternalLinks.jsx'
 
-export default function InfoDialog({ content, onClose }) {
+export default function InfoDialog({ content, title = content?.title, children, onClose }) {
   const dialogRef = useRef(null)
   const closeButtonRef = useRef(null)
 
@@ -28,13 +28,18 @@ export default function InfoDialog({ content, onClose }) {
     >
       <div className="info-dialog__content">
         <header className="info-dialog__header">
-          <h2 id="popup-title">{content.title}</h2>
+          <h2 id="popup-title">{title}</h2>
           <form method="dialog">
             <button className="dialog-close" type="submit" ref={closeButtonRef}>Close</button>
           </form>
         </header>
-        {content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        <ExternalLinks links={content.links} />
+        {content && (
+          <>
+            {content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <ExternalLinks links={content.links} />
+          </>
+        )}
+        {children}
       </div>
     </dialog>
   )
