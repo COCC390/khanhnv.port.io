@@ -27,6 +27,8 @@ flowchart LR
 ```
 
 - GitHub Actions cài dependency và chạy Vite build.
+- Job build tải artifact với tên gồm ID và số lần thử của workflow. Job deploy đợi GitHub nhận ra
+  artifact, rồi xuất bản đúng artifact do job build chỉ định.
 - GitHub Pages phục vụ nội dung trong thư mục `dist/` sau khi build.
 - React chạy trong trình duyệt của khách truy cập. State chỉ cần cho tương tác giao diện được giữ ở client.
 - Các đường dẫn liên hệ, demo game, Play Store, itch.io, GitHub và LinkedIn là liên kết trực tiếp tới dịch vụ bên ngoài.

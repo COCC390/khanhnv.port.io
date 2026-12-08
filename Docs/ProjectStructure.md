@@ -59,7 +59,10 @@ Vite uses `base: '/khanhnv.port.io/'`, matching the current Git remote. Fragment
 each view open directly from the same static entry point. Update `base` if the repo path changes.
 Use `/` for a dedicated GitHub user site or a custom domain served at the root.
 
-The planned deployment uses GitHub Actions to publish `dist/`. Select **GitHub Actions** as the
+The deployment uses GitHub Actions to publish `dist/`. Select **GitHub Actions** as the
 deployment source in **Settings → Pages** when setting up the workflow.
+The build job uploads `dist/` as `github-pages-<run_id>-<run_attempt>`. The deploy job waits for
+artifact visibility before deploying the name supplied by the build job.
+
 Vite lists audio files under `public/content/sound/` during the build and copies the files into
 `dist/content/sound/`. The browser plays them from the site's base path.

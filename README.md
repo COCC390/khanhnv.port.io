@@ -66,3 +66,9 @@ tắt lựa chọn đã lưu.
 
 Vite tạo danh sách từ thư mục nhạc khi build. Khi thêm, xóa hoặc đổi tên file, commit và push lên
 `main` để workflow hiện tại build lại và cập nhật nhạc trên GitHub Pages.
+
+## Chạy lại deploy
+
+Job build đặt tên riêng cho artifact mỗi lần upload. Job deploy đợi 60 giây để GitHub nhận ra
+artifact. Nếu chỉ job deploy lỗi, **Re-run failed jobs** sẽ dùng lại artifact của job build khi
+artifact còn hạn. Sau khi cập nhật workflow, push lên `main` để tạo lượt chạy với cấu hình mới.
