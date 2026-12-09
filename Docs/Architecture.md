@@ -36,8 +36,9 @@ flowchart LR
 ## 3. Luồng nội dung và tương tác
 
 1. Trình duyệt tải `public/content/portfolio.json` từ cùng website.
-2. `ShowcaseSection` đọc dữ liệu và hiển thị danh sách dự án Unity hoặc Android.
-3. Khách truy cập chuyển giữa hai trang Showcase qua URL fragment và mở các liên kết trong dữ liệu dự án.
+2. `ShowcaseSection` hiển thị dự án trong Unity Games, Android Apps hoặc Other. Mỗi thẻ có thể
+   hiển thị danh sách phần việc cá nhân từ trường `contributions`.
+3. Khách truy cập chuyển giữa các tab Showcase qua URL fragment và mở các liên kết trong dữ liệu dự án.
 4. `HeroSection` hiển thị lời chào và mở popup About hoặc Contact từ cấu hình JSON. Popup hỗ trợ liên kết HTTPS và `mailto:`.
 5. Trang CV tải file `.docx` khi người dùng vào trang, đọc nội dung để xem nhanh và cung cấp liên kết tải bản gốc.
 6. **Settings** trên Home cho phép bật nhạc nền. Một phần tử `<audio>` dùng chung cho các trang,

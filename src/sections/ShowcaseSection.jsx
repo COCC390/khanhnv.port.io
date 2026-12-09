@@ -28,6 +28,9 @@ export default function ShowcaseSection({ showcase, showcases, onReady }) {
         <ul className="project-list" ref={projectsRef}>
           {showcase.projects.map((project) => {
             const iconURL = getContentAssetURL(project.icon)
+            const contributions = Array.isArray(project.contributions)
+              ? project.contributions.filter((text) => typeof text === 'string' && text.trim())
+              : []
             const images = [
               { src: project.image, alt: project.imageAlt },
               ...(Array.isArray(project.images) ? project.images : []),
@@ -53,6 +56,16 @@ export default function ShowcaseSection({ showcase, showcases, onReady }) {
                     <h2>{project.title}</h2>
                   </header>
                   <p>{project.summary}</p>
+                  {contributions.length > 0 && (
+                    <div className="project-card__contributions">
+                      <h3>My Contributions</h3>
+                      <ul>
+                        {contributions.map((text, index) => (
+                          <li key={`${index}-${text}`}>{text}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   <ExternalLinks links={project.links ?? []} />
                   {images.length > 0 && (
                     <ul className="project-card__gallery">

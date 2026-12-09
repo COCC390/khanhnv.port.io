@@ -390,6 +390,28 @@ body:has(dialog[open]) {
   border-radius: 10px;
 }
 
+.project-card__contributions {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.project-card__contributions h3 {
+  font-size: 1rem;
+}
+
+.project-card__contributions ul {
+  padding-inline-start: 1.25rem;
+}
+
+.project-card__contributions li + li {
+  margin-block-start: 4px;
+}
+
+.project-card__contributions li::marker {
+  color: var(--peach);
+}
+
 .project-card__gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));

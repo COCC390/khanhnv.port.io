@@ -1,6 +1,6 @@
 # Project Structure — Game Developer Portfolio
 
-This portfolio runs in the browser as a static React and Vite app. Home opens two Showcase
+This portfolio runs in the browser as a static React and Vite app. Home opens three Showcase
 views and a CV view. About, Contact, and Settings open as dialogs on Home.
 
 ```text
@@ -37,8 +37,8 @@ Vite writes generated production files to `dist/`.
 ## Navigation
 
 - Home is available at the base URL or `#home`.
-- The Showcase menu opens `#showcase/unity`. Links on both Showcase views switch between
-  `#showcase/unity` and `#showcase/android`.
+- The Showcase menu opens `#showcase/unity`. The tabs switch between `#showcase/unity`,
+  `#showcase/android`, and `#showcase/other`. Project cards can show an optional contributions list.
 - `#cv` opens the configured Word CV preview and download. The default file is `cv.docx`.
 - About and Contact use browser dialogs on Home and load their content from `portfolio.json`.
 - Settings opens a browser dialog with an opt-in background music switch. The audio player stays

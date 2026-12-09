@@ -17,7 +17,7 @@ Vite in URL để mở trình duyệt. Dùng `npm run build` để tạo bản t
 | --- | --- | --- |
 | Lời chào trên trang chủ | `portfolio.json` → `profile.introduction` | Sửa `greeting` và `lines`. |
 | Popup About me và Contact | `portfolio.json` → `profile.about` và `profile.contact` | Mỗi chuỗi trong `paragraphs` là một đoạn. Liên kết dùng `links`. |
-| Unity Games và Android Apps | `portfolio.json` → `showcases` | Thêm mục vào `projects` của trang tương ứng. |
+| Unity Games, Android Apps và Other | `portfolio.json` → `showcases` | Thêm mục vào `projects` của tab tương ứng. |
 | CV | `cv.docx` | Chép hoặc thay bản Word tại `public/content/cv.docx`. Nếu đổi tên file, cập nhật `cv.file` trong `portfolio.json`. |
 
 Một dự án trong mảng `projects` có dạng sau.
@@ -28,6 +28,10 @@ Một dự án trong mảng `projects` có dạng sau.
   "title": "My App",
   "icon": "images/my-app-icon.png",
   "summary": "An Android app for saving and practicing vocabulary.",
+  "contributions": [
+    "Designed the vocabulary practice flow.",
+    "Built the flashcard review screen."
+  ],
   "links": [
     { "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=com.example.myapp" },
     { "label": "GitHub", "url": "https://github.com/your-name/my-app" }
@@ -41,6 +45,10 @@ Một dự án trong mảng `projects` có dạng sau.
 
 Đặt file icon và ảnh minh họa trong `public/content/images/`, rồi điền đường dẫn tương đối như
 trong ví dụ. `icon`, `images` và `links` là tùy chọn. Mỗi dự án dùng một `id` riêng.
+`summary` giới thiệu dự án. Mỗi chuỗi trong `contributions` là một gạch đầu dòng trong
+**My Contributions**. Áp dụng cho mọi tab. Bỏ trường này hoặc để `[]` nếu chưa có nội dung.
+Với thiết kế web, web dev, backend, REST API hoặc dự án agent, thêm dự án vào `projects` của
+showcase có `"id": "other"`.
 `alt` mô tả nội dung ảnh cho người dùng trình đọc màn hình. Với cú pháp một ảnh `image` và
 `imageAlt`, website hiện ảnh đó trước các ảnh trong `images`.
 Với Contact, một mục trong `links` có thể là `{ "label": "Email", "url": "mailto:you@example.com" }`.
@@ -49,7 +57,8 @@ Trang CV hiển thị bản xem nhanh gồm chữ, tiêu đề, danh sách và b
 bố cục và hình ảnh đầy đủ. Bạn có thể sửa `portfolio.json` bằng trình soạn thảo văn bản hoặc ngay
 trên GitHub. Commit thay đổi trong `public/content/` lên `main` để GitHub Actions cập nhật site.
 
-Trang Showcase có hai địa chỉ `#showcase/unity` và `#showcase/android`. Trang CV dùng `#cv`.
+Showcase có ba địa chỉ `#showcase/unity`, `#showcase/android` và `#showcase/other`.
+Trang CV dùng `#cv`.
 Vite dùng base `/khanhnv.port.io/` cho repository hiện tại trên GitHub Pages.
 
 ## Thêm nhạc nền

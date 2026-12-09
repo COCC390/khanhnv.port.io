@@ -40,10 +40,31 @@
           "title": "Flash Cards",
           "icon": "images/flash-cards-app/flash_card_icon.png",
           "summary": "An Android app for saving and practicing vocabulary",
+          "contributions": [],
           "links": 
           [
             { "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=com.kozi.englishvocabapp" }
           ]
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "title": "Other",
+      "projects": 
+      [
+        {
+           "id": "flash-cards-restful-api",
+            "title": "Flash Card Restful API",
+            "icon": "images/api/normal_api.png",
+            "summary": "This RESTful API stores data from the Flash Cards app in a database.",
+            "contributions": 
+            [
+            ],
+            "links": 
+            [
+              { "label": "Github", "url": "https://github.com/COCC390/flash-card-api" }
+            ]
         }
       ]
     }
