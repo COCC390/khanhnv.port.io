@@ -65,6 +65,19 @@
             [
               { "label": "Github", "url": "https://github.com/COCC390/flash-card-api" }
             ]
+        },
+        {
+           "id": "local-agent",
+            "title": "Local Agent",
+            "icon": "images/api/normal_api.png",
+            "summary": "A personal AI agent built with ASP.NET Core, powered by a local language model through Ollama, with a chat interface built using React and Vite.",
+            "contributions": 
+            [
+            ],
+            "links": 
+            [
+              { "label": "Github", "url": "https://github.com/COCC390/AgentDemo" }
+            ]
         }
       ]
     }
