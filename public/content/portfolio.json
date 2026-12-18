@@ -63,7 +63,7 @@
             ],
             "links": 
             [
-              { "label": "Github", "url": "https://github.com/COCC390/flash-card-api" }
+              { "label": "Github", "url": "https://github.com/COCC390/flash-card-api/tree/dev" }
             ]
         },
         {
@@ -76,7 +76,7 @@
             ],
             "links": 
             [
-              { "label": "Github", "url": "https://github.com/COCC390/AgentDemo" }
+              { "label": "Github", "url": "https://github.com/COCC390/AgentDemo/tree/khanh/mvp-chat-api" }
             ]
         }
       ]
