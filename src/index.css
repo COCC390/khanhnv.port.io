@@ -413,6 +413,7 @@ body:has(dialog[open]) {
 
 .project-card__icon {
   flex: none;
+  align-self: flex-start;
   object-fit: contain;
   border-radius: 10px;
 }
