@@ -39,6 +39,8 @@ Vite writes generated production files to `dist/`.
 - Home is available at the base URL or `#home`.
 - The Showcase menu opens `#showcase/unity`. The tabs switch between `#showcase/unity`,
   `#showcase/android`, and `#showcase/other`. Project cards can show an optional contributions list.
+- Unity Games filters its projects by `development`. Solo is selected by default, and Team
+  includes group and company projects.
 - `#cv` opens the configured Word CV preview and download. The default file is `cv.docx`.
 - About and Contact use browser dialogs on Home and load their content from `portfolio.json`.
 - Settings opens a browser dialog with an opt-in background music switch. The audio player stays

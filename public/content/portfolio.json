@@ -32,6 +32,7 @@
       [
           {
             "id": "alpine_orbit",
+            "development": "solo",
             "title": "Alpine Orbit: Skiing",
             "icon": "images/alpine-orbit-skiing/alpine-orbit-skiing.png",
             "summary": "A 2D pixel-art endless skiing game featuring a dynamic day-night cycle, developed with Unity and AI-assisted production.",

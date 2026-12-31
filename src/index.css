@@ -352,6 +352,33 @@ body:has(dialog[open]) {
   background: var(--coral);
 }
 
+.game-filter {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.game-filter button {
+  padding: 0 16px;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--cream);
+  font: 10px / 1.5 var(--pixel-font);
+  text-transform: uppercase;
+}
+
+.game-filter button:hover,
+.game-filter button[aria-pressed='true'] {
+  color: var(--peach);
+}
+
+.game-filter button[aria-pressed='true'] {
+  border-bottom-color: currentColor;
+}
+
 .empty-state,
 .project-list {
   margin-top: 28px;

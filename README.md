@@ -20,6 +20,10 @@ Vite in URL để mở trình duyệt. Dùng `npm run build` để tạo bản t
 | Unity Games, Android Apps và Other | `portfolio.json` → `showcases` | Thêm mục vào `projects` của tab tương ứng. |
 | CV | `cv.docx` | Chép hoặc thay bản Word tại `public/content/cv.docx`. Nếu đổi tên file, cập nhật `cv.file` trong `portfolio.json`. |
 
+Trong **Unity Games**, mỗi game có trường `development` ngay sau `id`. Điền
+`"development": "solo"` cho game tự làm hoặc `"development": "team"` cho game làm cùng nhóm
+hoặc công ty. Trang mở sẵn nhóm **Solo** và xếp game thiếu trường này vào **Solo**.
+
 Một dự án trong mảng `projects` có dạng sau.
 
 ```json

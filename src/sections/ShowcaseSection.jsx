@@ -1,10 +1,17 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import ExternalLinks from '../components/ExternalLinks.jsx'
 import { getContentAssetURL } from '../data/publicContent.js'
 import { observeImageReadiness } from '../data/startupAssets.js'
 
 export default function ShowcaseSection({ showcase, showcases, onReady }) {
   const projectsRef = useRef(null)
+  const [development, setDevelopment] = useState('solo')
+  const isUnity = showcase.id === 'unity'
+  const projects = isUnity
+    ? showcase.projects.filter((project) => (
+      (project.development === 'team' ? 'team' : 'solo') === development
+    ))
+    : showcase.projects
 
   useEffect(() => {
     if (!onReady) return
@@ -13,7 +20,7 @@ export default function ShowcaseSection({ showcase, showcases, onReady }) {
       .filter((image) => image.getBoundingClientRect().top < window.innerHeight)
 
     return observeImageReadiness(images, onReady)
-  }, [onReady, showcase.id])
+  }, [onReady, showcase.id, development])
 
   return (
     <>
@@ -24,9 +31,23 @@ export default function ShowcaseSection({ showcase, showcases, onReady }) {
           </a>
         ))}
       </nav>
-      {showcase.projects.length > 0 ? (
+      {isUnity && (
+        <div className="game-filter" role="group" aria-label="Development team size">
+          {['solo', 'team'].map((group) => (
+            <button
+              key={group}
+              type="button"
+              aria-pressed={development === group}
+              onClick={() => setDevelopment(group)}
+            >
+              {group === 'solo' ? 'Solo' : 'Team'}
+            </button>
+          ))}
+        </div>
+      )}
+      {projects.length > 0 ? (
         <ul className="project-list" ref={projectsRef}>
-          {showcase.projects.map((project) => {
+          {projects.map((project) => {
             const iconURL = getContentAssetURL(project.icon)
             const contributions = Array.isArray(project.contributions)
               ? project.contributions.filter((text) => typeof text === 'string' && text.trim())
