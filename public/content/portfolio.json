@@ -42,6 +42,92 @@
               { "label": "Itch.io", "url": "https://cocc390.itch.io/alpine-orbit-skiing" },
               { "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=com.kozi.alpineorbit" }
             ]
+          },
+
+          {
+            "id": "my_hotel_story",
+            "development": "team",
+            "title": "My Hotel Story",
+            "icon": "images/trippleQGames/hotel_story.png",
+            "summary": "A 3D idle management game where players build and expand their hotel business.",
+            "contributions": [],
+            "links": 
+            [
+              { "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=com.TrippleQGames.Mylittlehotel" }
+            ]
+          },
+          {
+            "id": "good_sort",
+            "development": "team",
+            "title": "Goods Matching 3: Sort Master",
+            "icon": "images/trippleQGames/goodsort.png",
+            "summary": "A casual puzzle game about sorting and matching identical products on shelves.",
+            "contributions": [],
+            "links": 
+            [
+              { "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=com.TrippleQGames.GoodsExpert" }
+            ]
+          },
+          {
+            "id": "block_slide",
+            "development": "team",
+            "title": "Block Slide Puzzle",
+            "icon": "images/trippleQGames/blockslide.png",
+            "summary": "A puzzle game where players slide colored blocks through matching exits before time runs out.",
+            "contributions": [],
+            "links": 
+            [
+              { "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=puzzle.block.slide.tripple.q" }
+            ]
+          },
+          {
+            "id": "bear_knit",
+            "development": "team",
+            "title": "Bear Knit",
+            "icon": "images/trippleQGames/bearknit.png",
+            "summary": "A puzzle game where players use Tetris-shaped blocks to turn teddy bears into yarn balls.",
+            "contributions": [],
+            "links": 
+            [
+              { "label": "Gameplay Video", "url": "https://www.youtube.com/watch?v=5Ie-CRB5J_w" }
+            ]
+          },
+          {
+            "id": "color_pipe",
+            "development": "team",
+            "title": "Color Pipe",
+            "icon": "images/trippleQGames/colorpipe.png",
+            "summary": "A puzzle game where players connect pipes to fill matching containers with colored water.",
+            "contributions": [],
+            "links": 
+            [
+              { "label": "Gameplay Video", "url": "https://www.youtube.com/watch?v=0s3PZnf4rGs" }
+            ]
+          },
+          {
+            "id": "color_run",
+            "development": "team",
+            "title": "Color Run 3D",
+            "icon": "images/trippleQGames/colorrun.png",
+            "summary": "A colorful puzzle game where players guide groups of characters into matching colored holes.",
+            "contributions": [],
+            "links": 
+            [
+              { "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=com.trippleq.colorrun3d" }
+            ]
+          },
+          {
+            "id": "qworld",
+            "development": "team",
+            "title": "QWorld",
+            "icon": "images/trippleQGames/qw.png",
+            "summary": "A 3D open-world educational platform combining exploration, interactive learning, and gamified real-life scenarios.",
+            "contributions": [],
+            "links": 
+            [
+              { "label": "Info", "url": "https://qts.edu.vn/qworld-giai-phap-edtech-tu-uc/#ftoc-heading-4" },
+              { "label": "Apple Store", "url": "https://apps.apple.com/vn/app/qworld/id6474666402?l=vi" }
+            ]
           }
       ]
     },
